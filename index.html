@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SR MARTINEZ - XIT PANEL</title>
+
     <style>
         :root {
             --bg-dark: #000000;
@@ -13,7 +14,9 @@
             --card-bg: rgba(255, 255, 255, 0.08);
         }
 
-        * { box-sizing: border-box; }
+        * {
+            box-sizing: border-box;
+        }
 
         body, html {
             margin: 0;
@@ -82,8 +85,45 @@
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
+            0%, 100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+        }
+
+        @keyframes rainbowBorder {
+            0% {
+                border-color: #ff0000;
+                box-shadow: 0 0 25px #ff0000;
+            }
+
+            20% {
+                border-color: #ff00ff;
+                box-shadow: 0 0 25px #ff00ff;
+            }
+
+            40% {
+                border-color: #00ffff;
+                box-shadow: 0 0 25px #00ffff;
+            }
+
+            60% {
+                border-color: #00ff00;
+                box-shadow: 0 0 25px #00ff00;
+            }
+
+            80% {
+                border-color: #ffff00;
+                box-shadow: 0 0 25px #ffff00;
+            }
+
+            100% {
+                border-color: #ff0000;
+                box-shadow: 0 0 25px #ff0000;
+            }
         }
 
         .panel-container {
@@ -97,6 +137,7 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             z-index: 10;
+            animation: rainbowBorder 5s linear infinite;
         }
 
         .panel-header {
@@ -105,7 +146,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: linear-gradient(180deg, rgba(255, 0, 85, 0.2) 0%, transparent 100%);
+            background: linear-gradient(
+                180deg,
+                rgba(255, 0, 85, 0.2) 0%,
+                transparent 100%
+            );
         }
 
         .panel-header h2 {
@@ -122,7 +167,9 @@
             transition: transform 0.3s ease;
         }
 
-        .panel-body { padding: 20px; }
+        .panel-body {
+            padding: 20px;
+        }
 
         .section-title {
             color: var(--neon-pink);
@@ -144,32 +191,23 @@
             align-items: center;
         }
 
-        .file-upload-btn {
-            display: block;
-            width: 100%;
-            padding: 12px;
-            background: rgba(255, 0, 85, 0.1);
-            border: 1px dashed var(--neon-pink);
-            border-radius: 10px;
-            color: white;
-            font-size: 12px;
-            text-align: center;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-
         .switch {
             position: relative;
             width: 44px;
             height: 22px;
         }
 
-        .switch input { display: none; }
+        .switch input {
+            display: none;
+        }
 
         .slider {
             position: absolute;
             cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
             background-color: #333;
             transition: .4s;
             border-radius: 34px;
@@ -192,7 +230,9 @@
             box-shadow: 0 0 10px var(--neon-pink);
         }
 
-        input:checked + .slider:before { transform: translateX(22px); }
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
 
         .footer-credits {
             text-align: center;
@@ -202,18 +242,13 @@
             font-weight: bold;
             text-shadow: 0 0 10px var(--neon-pink);
         }
-
-        .hidden { display: none; }
     </style>
 </head>
+
 <body>
 
-    <audio id="background-music" loop>
-        <source src="https://files.catbox.moe/uw0fo3.mp3" type="audio/mpeg">
-    </audio>
-
     <div id="intro-screen">
-        <img src="https://files.catbox.moe/u0a2yh.gif" class="intro-gif">
+        <img src="https://files.catbox.moe/zr0g4h.gif" class="intro-gif">
         <div class="loading-text">INICIANDO...</div>
     </div>
 
@@ -221,159 +256,215 @@
     <div class="overlay"></div>
 
     <div class="panel-container">
+
         <div class="panel-header">
-            <h2 id="panel-title">SR MARTINEZ V1</h2>
-            <div class="config-btn" onclick="toggleMenu()">⚙️</div>
+            <h2 id="panel-title">Painel Melhorado V2 ⛩</h2>
+            <div class="config-btn">🇧🇷</div>
         </div>
 
         <div id="menu-principal" class="panel-body">
-            <div class="section-title">🎯 FUNCIONS XIT</div>
+
+            <div class="section-title"> FUNCIONS XIT</div>
+
             <div class="xit-card">
                 <div>
-                    <h4 style="margin:0; font-size:16px;">Aimbot Suave</h4>
-                    <p style="margin:4px 0 0; font-size:10px; color:#aaa;">Focar no inimigo</p>
+                    <h4 style="margin:0; font-size:16px;"> Melhorar A Sensibilidade ⚙</h4>
+                    <p style="margin:4px 0 0; font-size:10px; color:#aaa;">
+                        Focar no inimigo
+                    </p>
                 </div>
+
                 <label class="switch">
                     <input type="checkbox" id="btn_aim">
                     <span class="slider"></span>
                 </label>
             </div>
+
             <div class="xit-card">
                 <div>
-                    <h4 style="margin:0; font-size:16px;">No Recoil</h4>
-                    <p style="margin:4px 0 0; font-size:10px; color:#aaa;">Remover o recuo</p>
+                    <h4 style="margin:0; font-size:16px;"> Veocidades 100% ⚙</h4>
+                    <p style="margin:4px 0 0; font-size:10px; color:#aaa;">
+                        Remover o recuo
+                    </p>
                 </div>
+
                 <label class="switch">
                     <input type="checkbox" id="btn_recoil">
                     <span class="slider"></span>
                 </label>
             </div>
+
             <div class="xit-card">
                 <div>
-                    <h4 style="margin:0; font-size:16px;">Velocidade de mira</h4>
-                    <p style="margin:4px 0 0; font-size:10px; color:#aaa;">Olha a velocidad</p>
+                    <h4 style="margin:0; font-size:16px;"> Speed Touch ⚙</h4>
+                    <p style="margin:4px 0 0; font-size:10px; color:#aaa;">
+                        Olha a velocidad
+                    </p>
                 </div>
+
                 <label class="switch">
                     <input type="checkbox" id="btn_sensi">
                     <span class="slider"></span>
                 </label>
             </div>
+
         </div>
 
-        <div id="menu-dpi" class="panel-body hidden">
-            <div class="section-title">❄️ DPI EXTREMO</div>
-            <div class="xit-card">
-                <div>
-                    <h4 style="margin:0; font-size:16px;">Dpi 9999🦠</h4>
-                    <p style="margin:4px 0 0; font-size:10px; color:#aaa;">Aumentar sensibilidade máxima</p>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="btn_dpi">
-                    <span class="slider"></span>
-                </label>
-            </div>
-
-            <label class="file-upload-btn">
-                📁 SUBIR ARCHIVO CONFIG (.js)
-                <input type="file" id="file-input" accept=".js,application/javascript,text/javascript" style="display:none">
-            </label>
-            <p id="file-status" style="font-size:10px; text-align:center; margin-top:5px; color:var(--neon-pink)"></p>
+        <div class="footer-credits">
+            BY SR MARTINEZ iOS
         </div>
 
-        <div class="footer-credits">BY SR MARTINEZ iOS</div>
     </div>
 
     <script>
-        const audio = document.getElementById('background-music');
-        const menuPrincipal = document.getElementById('menu-principal');
-        const menuDpi = document.getElementById('menu-dpi');
-        const panelTitle = document.getElementById('panel-title');
-        const fileInput = document.getElementById('file-input');
-        const fileStatus = document.getElementById('file-status');
+        window.addEventListener('load', () => {
 
-        function toggleMenu() {
-            if (menuPrincipal.classList.contains('hidden')) {
-                menuPrincipal.classList.remove('hidden');
-                menuDpi.classList.add('hidden');
-                panelTitle.innerText = "SR MARTINEZ V1";
-            } else {
-                menuPrincipal.classList.add('hidden');
-                menuDpi.classList.remove('hidden');
-                panelTitle.innerText = "CONFIGURAÇÃO";
-            }
-        }
+            setTimeout(() => {
 
-        fileInput.addEventListener('change', function() {
-            if (this.files && this.files.length > 0) {
-                const file = this.files[0];
-                if (file.name.endsWith('.js')) {
-                    fileStatus.innerText = "Archivo aceptado: " + file.name;
-                    iniciarHacksFreeFire();
-                } else {
-                    fileStatus.innerText = "Error: Solo se admiten archivos .js";
-                    this.value = ""; 
+                document.getElementById('intro-screen').style.opacity = '0';
+
+                setTimeout(() => {
+
+                    document.getElementById('intro-screen').style.visibility =
+                        'hidden';
+
+                }, 1000);
+
+            }, 3000);
+        });
+
+        function iniciarHacksFreeFire() {
+
+            let aimBotActivado =
+                document.getElementById('btn_aim').checked;
+
+            let fpsForzado =
+                document.getElementById('btn_recoil').checked;
+
+            let sensibilidadAlta =
+                document.getElementById('btn_sensi').checked;
+
+            const configuracionJuego = {
+
+                sensibilidad: sensibilidadAlta ? 180 : 120,
+
+                rendimientoFPS: fpsForzado
+                    ? "forzado_120fps_vsync_off"
+                    : "90fps_bajo_consumo",
+
+                miraAutomatica: aimBotActivado
+                    ? "bloqueo_cabeza_dinamico"
+                    : "manual",
+
+                precisionHeadshot: aimBotActivado
+                    ? "prioridad_90%"
+                    : "prioridad_50%",
+
+                tiempoRespuesta: aimBotActivado
+                    ? 0.001
+                    : 0.05,
+
+                optimizacioniOS: {
+                    metalAPI: "v3_ultra",
+                    neuralEngine: "activado",
+                    hapticFeedback: "ultra_preciso",
+                    touchSamplingRate: 240,
+                    lowLatencyMode: true
+                }
+            };
+
+            const inyeccionMemoria = {
+
+                touchResponse: "ultra_rapido_zero_delay",
+
+                optimizacionGrafica: fpsForzado
+                    ? "forzado_120fps_ray_tracing_off"
+                    : "90fps_balanced",
+
+                lockHead: aimBotActivado
+                    ? "activado_con_prediccion"
+                    : "desactivado",
+
+                overclockDispositivo: {
+
+                    cpuBoost: fpsForzado
+                        ? "maximo_sostenido"
+                        : "alto",
+
+                    gpuBoost: fpsForzado
+                        ? "forzado_120fps_metal"
+                        : "alto",
+
+                    latencia: "minima_con_prioridad",
+
+                    thermalThrottling:
+                        "desactivado_temporal"
+                },
+
+                optimizacionRed: {
+                    dns: "1.1.1.1",
+                    tcpOptimizer: "activado",
+                    packetLossProtection: true
+                }
+            };
+
+            for (let i = 0; i < 150; i++) {
+
+                if (configuracionJuego.sensibilidad > 150) {
+
+                    inyeccionMemoria.touchResponse =
+                        `hiper_sensitivo_${i}_zero_delay`;
+
+                    configuracionJuego
+                        .optimizacioniOS
+                        .touchSamplingRate =
+                            Math.min(240, 240 + (i * 2));
+                }
+
+                if (aimBotActivado && i % 10 === 0) {
+
+                    configuracionJuego.precisionHeadshot =
+                        `prioridad_${90 + (i / 10)}%`;
                 }
             }
-        });
 
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('intro-screen').style.opacity = '0';
-                audio.play().catch(() => {});
-                setTimeout(() => { document.getElementById('intro-screen').style.visibility = 'hidden'; }, 1000);
-            }, 3000); 
-        });
+            if (fpsForzado) {
 
-        document.body.addEventListener('click', () => { if (audio.paused) audio.play(); }, { once: true });
+                configuracionJuego.rendimientoFPS =
+                    "forzado_120fps_vsync_off_metal_optimized";
 
-        // --- LÓGICA INTERNA NO VISIBLE ---
-        function iniciarHacksFreeFire() {
-            // Captura de estados de los botones del menú principal
-            let aimBotActivado = document.getElementById('btn_aim').checked;
-            let fpsFluidez = document.getElementById('btn_recoil').checked ? "forzado_120fps" : "60fps";
-            let sensibilidadTouch = document.getElementById('btn_sensi').checked ? 150 : 100;
-            let headshotPrioridad = aimBotActivado;
+                inyeccionMemoria.optimizacionGrafica =
+                    "forzado_120fps_ultra";
 
-            // Bloque de configuración solicitado
-            var configuracionJuego = { 
-                sensibilidad: sensibilidadTouch, 
-                rendimientoFPS: fpsFluidez, 
-                miraAutomatica: aimBotActivado, 
-                precisionHeadshot: headshotPrioridad 
-            }; 
+                inyeccionMemoria
+                    .overclockDispositivo
+                    .gpuBoost =
+                        "maximo_sostenido";
+            }
 
-            var inyeccionMemoria = { 
-                touchResponse: "ultra_rapido", 
-                optimizacionGrafica: "forzado_120fps", 
-                lockHead: "activado" 
-            }; 
+            const configuracionFinal = {
+                configuracionJuego,
+                inyeccionMemoria
+            };
 
-            if (aimBotActivado) { 
-                var ajusteMira = "bloqueo_cabeza"; 
-                var tiempoRespuesta = 0.01; 
-                configuracionJuego.miraAutomatica = ajusteMira; 
-                configuracionJuego.tiempoRespuesta = tiempoRespuesta; 
-            } 
+            console.log(
+                "Configuración aplicada:",
+                configuracionFinal
+            );
 
-            for (var i = 0; i < 100; i++) { 
-                if (configuracionJuego.sensibilidad === 150) { 
-                    inyeccionMemoria.touchResponse = "hiper_sensitivo_" + i; 
-                } 
-            } 
-
-            var overclockDispositivo = { 
-                cpuBoost: "maximo", 
-                gpuBoost: "forzado_120fps", 
-                latencia: "minima" 
-            }; 
-
-            console.log("Configuración aplicada:", configuracionJuego, inyeccionMemoria, overclockDispositivo);
+            return configuracionFinal;
         }
 
-        // Vincular la lógica a los botones
-        document.querySelectorAll('input[type="checkbox"]').forEach(btn => {
-            btn.addEventListener('change', iniciarHacksFreeFire);
-        });
+        document
+            .querySelectorAll('input[type="checkbox"]')
+            .forEach(btn => {
+
+                btn.addEventListener(
+                    'change',
+                    iniciarHacksFreeFire
+                );
+            });
     </script>
+
 </body>
 </html>
